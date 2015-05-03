@@ -1,0 +1,45 @@
+# Transform Resources into JSF syntax with replacer plugin #
+
+```
+<plugin>
+    <groupId>com.google.code.maven-replacer-plugin</groupId>
+    <artifactId>replacer</artifactId>
+    <!-- VERSIONS 1.5.2, 1.5.3 DO NOT WORK CORRECLY -->
+    <version>1.5.1</version>
+    <executions>
+        <execution>
+            <phase>prepare-package</phase>
+            <goals>
+                <goal>replace</goal>
+            </goals>                   
+        </execution>
+    </executions>
+    <configuration>
+        <includes>
+            <include>target/${project.artifactId}/resources/**/*.css</include>
+            <include>target/${project.artifactId}/**/*.xhtml</include>
+        </includes>
+        <excludes>
+            <exclude>target/${project.artifactId}/resources/**/*.min.css</exclude>
+        </excludes>
+        <replacements>
+            <replacement>
+                <token>url\(\s*(..\/)*resources/(images|layout)/(.*)\s*\)</token>
+                <value>url(#{resource['$2:$3']})</value>
+            </replacement>         
+            <replacement>
+                <token>url\(\s*(..\/)*resources/(.*)\s*\)</token>
+                <value>url(#{resource['$2']})</value>
+            </replacement>         
+            <replacement>
+                <token>url\(\s*(..\/)*images/(.*)\s*\)</token>
+                <value>url(#{resource['images:$2']})</value>
+            </replacement>         
+            <replacement>
+                <token>url\(\s*(..\/)*layout/(.*)\s*\)</token>
+                <value>url(#{resource['layout:$2']})</value>
+            </replacement>         
+        </replacements>
+    </configuration>
+</plugin>
+```
